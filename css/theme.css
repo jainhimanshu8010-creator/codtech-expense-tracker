@@ -1,0 +1,120 @@
+/* --- THEME VARIABLE SYSTEM (DARK & LIGHT MODES) --- */
+
+/* --- DARK MODE (DEFAULT) --- */
+.dark-theme {
+    /* Palette Base */
+    --bg-gradient: radial-gradient(circle at top right, #111827 0%, #030712 100%);
+    --sidebar-bg: rgba(3, 7, 18, 0.45);
+    --header-blur-bg: rgba(3, 7, 18, 0.35);
+    --glass-bg: rgba(17, 24, 39, 0.35);
+    --modal-bg: rgba(17, 24, 39, 0.85);
+    --modal-backdrop: rgba(3, 7, 18, 0.6);
+    --input-bg: rgba(3, 7, 18, 0.4);
+    --tag-bg: rgba(31, 41, 55, 0.6);
+    --hover-bg: rgba(243, 244, 246, 0.05);
+    --active-bg: rgba(99, 102, 241, 0.1);
+    --btn-secondary-bg: rgba(31, 41, 55, 0.4);
+    
+    /* Text colors */
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-active: #818cf8;
+    
+    /* Borders & Outlines */
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    
+    /* Theme specific Accents */
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+    --accent-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    --text-gradient: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+    
+    /* Alerts Color Set */
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.08);
+    --warning: #f59e0b;
+    --warning-glow: rgba(245, 158, 11, 0.08);
+    --danger: #ef4444;
+    --danger-glow: rgba(239, 68, 68, 0.08);
+    
+    /* Shadows & Glows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 12px 40px 0 rgba(99, 102, 241, 0.12);
+    --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    --primary-glow-solid: rgba(99, 102, 241, 0.3);
+    --primary-glow: rgba(99, 102, 241, 0.08);
+    
+    /* Form input overrides */
+    --toggle-bg: rgba(31, 41, 55, 0.8);
+    --toggle-ball-bg: #1f2937;
+    --toggle-icon-color: #f59e0b;
+}
+
+/* --- LIGHT MODE --- */
+.light-theme {
+    /* Palette Base */
+    --bg-gradient: radial-gradient(circle at top right, #f8fafc 0%, #e2e8f0 100%);
+    --sidebar-bg: rgba(255, 255, 255, 0.65);
+    --header-blur-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --modal-bg: rgba(255, 255, 255, 0.92);
+    --modal-backdrop: rgba(15, 23, 42, 0.3);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --tag-bg: rgba(241, 245, 249, 0.9);
+    --hover-bg: rgba(15, 23, 42, 0.03);
+    --active-bg: rgba(79, 70, 229, 0.08);
+    --btn-secondary-bg: rgba(255, 255, 255, 0.8);
+    
+    /* Text colors */
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-active: #4f46e5;
+    
+    /* Borders & Outlines */
+    --border-color: rgba(15, 23, 42, 0.08);
+    --border-hover: rgba(15, 23, 42, 0.16);
+    
+    /* Theme specific Accents */
+    --primary: #4f46e5;
+    --primary-hover: #3730a3;
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+    --accent-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    --text-gradient: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+    
+    /* Alerts Color Set */
+    --success: #10b981;
+    --success-glow: rgba(16, 185, 129, 0.08);
+    --warning: #f59e0b;
+    --warning-glow: rgba(245, 158, 11, 0.08);
+    --danger: #ef4444;
+    --danger-glow: rgba(239, 68, 68, 0.08);
+    
+    /* Shadows & Glows */
+    --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.04);
+    --shadow-hover: 0 14px 35px rgba(79, 70, 229, 0.1);
+    --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.15);
+    --shadow-glow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    --primary-glow-solid: rgba(79, 70, 229, 0.2);
+    --primary-glow: rgba(79, 70, 229, 0.06);
+    
+    /* Form input overrides */
+    --toggle-bg: rgba(241, 245, 249, 0.9);
+    --toggle-ball-bg: #ffffff;
+    --toggle-icon-color: #64748b;
+}
+
+/* Base modifications when light theme is active */
+.light-theme .circular-progress-wrapper .percentage {
+    color: var(--text-primary);
+}
+
+.light-theme input, 
+.light-theme select, 
+.light-theme textarea {
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}

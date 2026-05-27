@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSphere // Premium Financial Intelligence Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Links -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h2>FinSphere</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#ledger" class="nav-item" id="nav-ledger">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    <span>Ledger</span>
+                </a>
+                <a href="#budgets" class="nav-item" id="nav-budgets">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    <span>Budgets</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <button class="theme-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+                        <span class="sun-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        </span>
+                        <span class="moon-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </span>
+                    </button>
+                    <span class="theme-label" id="theme-label-text">Dark Mode</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">JH</div>
+                    <div class="user-info">
+                        <span class="user-name">Jainh</span>
+                        <span class="user-role">Intern Developer</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Viewport -->
+        <main class="main-content">
+            
+            <!-- Global Top Bar -->
+            <header class="top-bar">
+                <div class="header-search">
+                    <div class="search-input-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="global-search" placeholder="Search transactions, tags, categories...">
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="financial-year">
+                        <span class="pulse-badge"></span>
+                        <span class="fy-text">Live Simulation</span>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="btn-quick-add">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Transaction
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Inner Content -->
+            <div class="dashboard-viewport" id="dashboard-tab-content">
+                
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Financial Overview</h1>
+                        <p class="subtitle">Track your wealth, analyze cashflows, and optimize budgets.</p>
+                    </div>
+                    <div class="quick-stats-time" id="current-date-display">
+                        May 2026
+                    </div>
+                </section>
+
+                <!-- KPI Widgets Cards Grid -->
+                <section class="kpi-grid">
+                    <!-- Net Balance Card -->
+                    <div class="kpi-card balance-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Net Balance</span>
+                            <div class="kpi-icon icon-balance">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-balance">$0.00</div>
+                        <div class="kpi-trend trend-neutral" id="kpi-balance-trend">
+                            <span>Target savings active</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Income Card -->
+                    <div class="kpi-card income-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Total Inflows</span>
+                            <div class="kpi-icon icon-income">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-income">$0.00</div>
+                        <div class="kpi-trend trend-up" id="kpi-income-trend">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                            <span id="income-percentage">0% this month</span>
+                        </div>
+                    </div>
+
+                    <!-- Total Expenses Card -->
+                    <div class="kpi-card expense-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Total Outflows</span>
+                            <div class="kpi-icon icon-expense">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpi-expense">$0.00</div>
+                        <div class="kpi-trend trend-down" id="kpi-expense-trend">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="17" x2="7" y2="7"/><polyline points="7 17 7 7 17 7"/></svg>
+                            <span id="expense-percentage">0% this month</span>
+                        </div>
+                    </div>
+
+                    <!-- Budget Coverage Card -->
+                    <div class="kpi-card budget-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">Budget Allocation</span>
+                            <div class="kpi-icon icon-budget">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-budget-progress">
+                            <div class="circular-progress-wrapper">
+                                <svg class="circular-progress" viewBox="0 0 36 36">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="circle" id="kpi-budget-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="percentage" id="kpi-budget-percent">0%</div>
+                            </div>
+                            <div class="progress-details">
+                                <span class="budget-used-text" id="budget-ratio-text">$0 / $0 limit</span>
+                                <span class="budget-status" id="budget-status-text">Within Safe Limits</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visualization Graphs Layout -->
+                <section class="charts-section">
+                    <!-- Spending Trend -->
+                    <div class="chart-container span-large glass-card">
+                        <div class="chart-header">
+                            <div class="chart-title-block">
+                                <h3>Spending Trend</h3>
+                                <p class="chart-subtitle">Daily spending velocity and inflows visualization</p>
+                            </div>
+                            <div class="chart-controls">
+                                <button class="btn-chart-toggle active" data-range="month">Month</button>
+                                <button class="btn-chart-toggle" data-range="week">Week</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Category Allocation -->
+                    <div class="chart-container glass-card">
+                        <div class="chart-header">
+                            <div class="chart-title-block">
+                                <h3>Distribution</h3>
+                                <p class="chart-subtitle">Total outflow split by categories</p>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper flex-center">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Secondary Analytical Details Grid -->
+                <section class="analytical-grid">
+                    <!-- Real-Time AI Insights Panel -->
+                    <div class="glass-card insights-card">
+                        <div class="section-title-wrapper">
+                            <div class="section-icon text-accent">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            </div>
+                            <h3>Financial Intelligence Feed</h3>
+                        </div>
+                        <div class="insights-feed" id="insights-container">
+                            <!-- Dynamic Insights Loaded Here -->
+                        </div>
+                    </div>
+
+                    <!-- Category Budgets Health Monitor -->
+                    <div class="glass-card budget-monitor-card">
+                        <div class="section-title-wrapper-between">
+                            <div class="section-title-wrapper">
+                                <div class="section-icon text-warning">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </div>
+                                <h3>Budget Thresholds Monitor</h3>
+                            </div>
+                            <button class="btn btn-text btn-sm" id="btn-adjust-budgets">
+                                Adjust Limits
+                            </button>
+                        </div>
+                        <div class="budget-limits-list" id="budget-limits-container">
+                            <!-- Category Budgets Loaded Here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dynamic Micro-ledger preview -->
+                <section class="ledger-preview-section glass-card">
+                    <div class="section-title-wrapper-between">
+                        <div class="section-title-wrapper">
+                            <div class="section-icon text-success">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <h3>Recent Operations</h3>
+                        </div>
+                        <div class="ledger-actions-header">
+                            <button class="btn btn-secondary btn-sm" id="btn-export-csv-quick">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Export
+                            </button>
+                            <button class="btn btn-primary-outline btn-sm" id="btn-go-to-ledger">
+                                View Full Ledger
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th class="align-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-ledger-tbody">
+                                <!-- Dynamic Rows loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Ledger Viewport Tab (Hidden by default, swapped via JS) -->
+            <div class="dashboard-viewport hidden" id="ledger-tab-content">
+                
+                <section class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Financial Ledger</h1>
+                        <p class="subtitle">Complete chronological history of your inflows and outflows.</p>
+                    </div>
+                    <div class="ledger-stats-sum" id="ledger-stats-sum-text">
+                        Showing 0 transactions
+                    </div>
+                </section>
+
+                <!-- Filter Controls Workspace -->
+                <section class="ledger-controls glass-card">
+                    <div class="controls-row-top">
+                        <div class="search-filter-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="ledger-search-input" placeholder="Search title, details, tags...">
+                        </div>
+                        <div class="filter-group">
+                            <button class="btn btn-secondary active filter-type-btn" data-type="all">All</button>
+                            <button class="btn btn-secondary filter-type-btn" data-type="expense">Outflow</button>
+                            <button class="btn btn-secondary filter-type-btn" data-type="income">Inflow</button>
+                        </div>
+                    </div>
+                    
+                    <div class="controls-row-bottom">
+                        <div class="filter-item">
+                            <label for="filter-category">Category</label>
+                            <select id="filter-category">
+                                <option value="all">All Categories</option>
+                                <!-- Categories dynamically loaded here -->
+                            </select>
+                        </div>
+
+                        <div class="filter-item">
+                            <label for="filter-method">Payment Method</label>
+                            <select id="filter-method">
+                                <option value="all">All Methods</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Card">Credit/Debit Card</option>
+                                <option value="UPI">UPI / Digital</option>
+                                <option value="Bank">Bank Transfer</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-item">
+                            <label for="filter-sort">Sort Order</label>
+                            <select id="filter-sort">
+                                <option value="date-desc">Newest First</option>
+                                <option value="date-asc">Oldest First</option>
+                                <option value="amount-desc">Amount: High to Low</option>
+                                <option value="amount-asc">Amount: Low to High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label>Action</label>
+                            <button class="btn btn-secondary-outline btn-full-width" id="btn-reset-filters">
+                                Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Full Table -->
+                <section class="full-ledger-section glass-card">
+                    <div class="section-title-wrapper-between">
+                        <h3>Ledger Directory</h3>
+                        <div class="ledger-actions-header">
+                            <button class="btn btn-secondary btn-sm" id="btn-export-csv-full">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Export CSV
+                            </button>
+                            <button class="btn btn-secondary-outline btn-sm" id="btn-import-json">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Import Backup
+                            </button>
+                            <input type="file" id="file-import-json" accept=".json" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="ledger-table full-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Payment Method</th>
+                                    <th>Tags</th>
+                                    <th>Amount</th>
+                                    <th class="align-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-ledger-tbody">
+                                <!-- Dynamic Rows loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="ledger-empty-state hidden" id="ledger-empty-state">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                        </div>
+                        <h3>No transactions found</h3>
+                        <p>Adjust your search queries or filter categories to reveal items.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Budgets Viewport Tab (Hidden by default, swapped via JS) -->
+            <div class="dashboard-viewport hidden" id="budgets-tab-content">
+                
+                <section class="welcome-section">
+                    <div class="welcome-text">
+                        <h1>Strategic Budgets</h1>
+                        <p class="subtitle">Set allocations per spending channel and oversee thresholds.</p>
+                    </div>
+                </section>
+
+                <div class="budget-limits-grid" id="full-budget-management-cards">
+                    <!-- Dynamic budgeting tools drawn here -->
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- TRANSACTION MODAL (Add / Edit) -->
+    <div class="modal-overlay hidden" id="transaction-modal">
+        <div class="modal-card glass-modal animate-slide-up">
+            <div class="modal-header">
+                <h3 id="modal-title">Log Financial Transaction</h3>
+                <button class="modal-close" id="btn-close-transaction-modal" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <form id="transaction-form" autocomplete="off">
+                <input type="hidden" id="trans-id">
+                
+                <div class="form-row-split">
+                    <div class="form-group flex-2">
+                        <label for="trans-title" class="required-label">Description / Title</label>
+                        <input type="text" id="trans-title" placeholder="e.g., Target Stores, Whole Foods" required>
+                    </div>
+                    
+                    <div class="form-group flex-1">
+                        <label class="required-label">Transaction Type</label>
+                        <div class="segmented-control">
+                            <label class="segmented-option">
+                                <input type="radio" name="trans-type" value="expense" checked id="type-radio-expense">
+                                <span class="segmented-label label-expense">Outflow</span>
+                            </label>
+                            <label class="segmented-option">
+                                <input type="radio" name="trans-type" value="income" id="type-radio-income">
+                                <span class="segmented-label label-income">Inflow</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row-three">
+                    <div class="form-group">
+                        <label for="trans-amount" class="required-label">Amount ($)</label>
+                        <input type="number" id="trans-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trans-category" class="required-label">Category</label>
+                        <select id="trans-category" required>
+                            <!-- Dynamically loaded options from central config -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trans-date" class="required-label">Date</label>
+                        <input type="date" id="trans-date" required>
+                    </div>
+                </div>
+
+                <div class="form-row-split">
+                    <div class="form-group">
+                        <label for="trans-method" class="required-label">Payment Method</label>
+                        <select id="trans-method" required>
+                            <option value="Cash">Cash</option>
+                            <option value="Card">Credit/Debit Card</option>
+                            <option value="UPI">UPI / Digital</option>
+                            <option value="Bank">Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trans-tags">Tags (Comma separated)</label>
+                        <input type="text" id="trans-tags" placeholder="food, grocery, urgent">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="trans-notes">Extended Details / Notes</label>
+                    <textarea id="trans-notes" placeholder="Optional descriptions, location details, etc." rows="2"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary-outline" id="btn-cancel-transaction">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-transaction">Commit Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BUDGET ADJUSTMENT MODAL -->
+    <div class="modal-overlay hidden" id="budget-modal">
+        <div class="modal-card glass-modal animate-slide-up">
+            <div class="modal-header">
+                <h3>Adjust Category Budgets</h3>
+                <button class="modal-close" id="btn-close-budget-modal" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <form id="budget-form">
+                <div class="budget-form-fields-container" id="budget-fields-holder">
+                    <!-- Categories fields will render here automatically -->
+                </div>
+                
+                <div class="modal-footer margin-top-lg">
+                    <button type="button" class="btn btn-secondary-outline" id="btn-cancel-budget">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save All Limits</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FLOATING TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toast-notifications"></div>
+
+    <!-- Main System Application Logic bootstrap -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
