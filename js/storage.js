@@ -1,7 +1,7 @@
 /* --- STORAGE SERVICE & SEED DATABASE SYSTEM --- */
 
-const TRANS_KEY = 'finsphere_transactions';
-const BUDGETS_KEY = 'finsphere_budgets';
+const TRANS_KEY = 'wealth_navigator_transactions';
+const BUDGETS_KEY = 'wealth_navigator_budgets';
 
 // Default initial category budgets limits setup
 const DEFAULT_BUDGETS = {

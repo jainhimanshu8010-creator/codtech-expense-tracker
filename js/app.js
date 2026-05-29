@@ -756,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeBtn = document.getElementById('theme-toggle-btn');
     if (themeBtn) {
         // Load persistent theme settings
-        const currentTheme = localStorage.getItem('finsphere_theme') || 'dark';
+        const currentTheme = localStorage.getItem('wealth_navigator_theme') || 'dark';
         if (currentTheme === 'light') {
             document.body.className = 'light-theme';
             document.getElementById('theme-label-text').innerText = 'Light Mode';
@@ -772,12 +772,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isDark) {
                 document.body.className = 'light-theme';
                 document.getElementById('theme-label-text').innerText = 'Light Mode';
-                localStorage.setItem('finsphere_theme', 'light');
+                localStorage.setItem('wealth_navigator_theme', 'light');
                 showToast("Theme switched", "Active color theme is now Light Glass", "info");
             } else {
                 document.body.className = 'dark-theme';
                 document.getElementById('theme-label-text').innerText = 'Dark Mode';
-                localStorage.setItem('finsphere_theme', 'dark');
+                localStorage.setItem('wealth_navigator_theme', 'dark');
                 showToast("Theme switched", "Active color theme is now Dark Obsidian", "info");
             }
             

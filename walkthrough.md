@@ -1,6 +1,6 @@
 # Expense Tracker Dashboard Walkthrough
 
-We have successfully built and verified the **FinSphere Premium Financial Intelligence Dashboard**! This Single-Page Application (SPA) is an exceptional, production-grade internship project featuring advanced analytics, beautiful data visualizations, persistent theme controls, data portability, and custom alerts.
+We have successfully built and verified the **Wealth Navigator Premium Financial Intelligence Dashboard**! This Single-Page Application (SPA) is an exceptional, production-grade internship project featuring advanced analytics, beautiful data visualizations, persistent theme controls, data portability, and custom alerts.
 
 ---
 
@@ -42,7 +42,7 @@ All created resources are structured in a clean modular layout:
 
 ## 🔬 Verification & Demonstration Checklist
 
-Here is how you can verify every feature of FinSphere:
+Here is how you can verify every feature of Wealth Navigator:
 
 1.  **Dashboard Display**: Double-click `index.html` to launch it. The dashboard will load with pre-populated stipend inflows ($3,200.00 and $750.00) and structured monthly expenses.
 2.  **Add / Edit Transactions**: Click *Add Transaction* in the top bar. Fill in a $100.00 food expense. Hit *Commit Record*. Verify that the recent table updates, the doughnut chart shifts, and the balance repaints. Click the edit icon next to any transaction to modify its fields.

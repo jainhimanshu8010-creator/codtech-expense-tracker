@@ -1,6 +1,6 @@
-# FinSphere // Premium Financial Intelligence Dashboard
+# Wealth Navigator // Premium Financial Intelligence Dashboard
 
-FinSphere is a state-of-the-art, single-page **Expense Tracker Dashboard** built using clean semantic HTML5, modern CSS3 variables for glassmorphic visual aesthetics, and modular Vanilla ES6 JavaScript. Designed specifically for an **Internship Project Submission**, it showcases excellent frontend engineering principles, separation of concerns, and clean UI/UX practices without relying on bloated node modules or build systems.
+Wealth Navigator is a state-of-the-art, single-page **Expense Tracker Dashboard** built using clean semantic HTML5, modern CSS3 variables for glassmorphic visual aesthetics, and modular Vanilla ES6 JavaScript. Designed specifically for an **Internship Project Submission**, it showcases excellent frontend engineering principles, separation of concerns, and clean UI/UX practices without relying on bloated node modules or build systems.
 
 This application is ready to run out-of-the-box by simply opening `index.html` in any modern web browser.
 
@@ -57,7 +57,7 @@ If you prefer developing with hot-reloading:
 
 ## 🧪 Evaluator Verification Checklist
 
-To experience the full capability of FinSphere, follow these quick interactive verification steps:
+To experience the full capability of Wealth Navigator, follow these quick interactive verification steps:
 
 *   **KPI & Ledger Repaints**: Click the **Add Transaction** button in the header, input a new Expense (e.g. $100.00 for Food), and hit *Commit Record*. Confirm that the *Net Balance* decreases, the *Total Outflows* increases, and the *Category Distribution* chart instantly updates.
 *   **Budget warning trigger**: Go to the *Budgets* tab. Locate *Food* (limit is set to $400.00). Open the transaction modal and add a food expense of $350.00. Notice that a floating toast appears alerting you that the budget is at 80%+. Add another $100.00 to trigger a Critical Breach alert.
